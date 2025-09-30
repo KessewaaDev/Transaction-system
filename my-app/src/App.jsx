@@ -1,31 +1,34 @@
-import { useState } from 'react'
-import Title from './Title'
-import TransactionTable from './Transactions'
+
 
 import './App.css'
-import Sidebar from './Sidebar'
-import WalletForms from './Cards'
-import Users from './Users'
-import Transaction from './Hidden'
+
+import {  Route, createBrowserRouter, createRoutesFromElements, RouterProvider } from 'react-router-dom'
+import Dashboard from './pages/Dashboard'
+import Network from './pages/Network'
+import Products from './pages/Products'
+import Sales from './pages/Sales'
+import Settings from './pages/Settings'
+import Rootlayout from './layout/Rootlayout'
 
 
 function App() {
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path='/' element= {<Rootlayout />}>
+      <Route index element= {<Dashboard />}/>
+      <Route path='network' element= {<Network />}/>
+      <Route path='products' element= {<Products />}/>
+      <Route path='sales' element= {<Sales/>}/>
+      <Route path='settings' element= {<Settings />}/>
+
+    </Route>
+  )
+)
   
 
   return (
     <>
-    <div className='app-container'>
-      <Title />
-    </div>
-    <div className='main-content'>
-    <Sidebar />
-    </div>
-    <div className='content-area'>
-    <WalletForms />
-    <TransactionTable />
-    <Users />
-    <Transaction />
-    </div>
+    <RouterProvider router={router} />
     </>
   )
 }

@@ -1,13 +1,21 @@
 import './App.css'
+import { Link } from 'react-router-dom'
 
-function Navbar ({title, url }){
+
+function Navbar ({title, url, path }){
     return(
-        <div className="navbar">
-            <img src={url}></img>
+        <nav className="navbar">
+            
             <ul>
-                <li><a href="#">{title}</a></li>
+                <li>
+                    <Link to={path}>
+                        <img src={url}></img>
+                        
+                    {title}
+                    </Link>
+                </li>
             </ul>
-        </div>
+        </nav>
 
     )
 }
